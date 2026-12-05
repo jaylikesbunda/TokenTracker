@@ -4,7 +4,7 @@ Every AI coding token and dollar your agents burn — in your system tray.
 
 A desktop app that blends two ideas:
 
-- **ccusage-style tracking** — parses your local agent usage data (Claude Code, Codex CLI, OpenCode, CommandCode, OSAgent) into daily/weekly/monthly totals, per-model costs and session history. No account, no API key needed.
+- **ccusage-style tracking** — parses your local agent usage data (Claude Code, Codex CLI, OpenCode, CommandCode, OSAgent, Google Antigravity) into daily/weekly/monthly totals, per-model costs and session history. No account, no API key needed.
 - **CodexBar-style live limits** — shows live provider quota windows (Claude Code 5-hour/weekly tiers, Codex rate limits + credits) with reset countdowns, reusing the logins you already have.
 
 Built with [Tauri v2](https://v2.tauri.app/) (Rust + web UI). Windows NSIS installers and Linux Debian packages are built automatically by GitHub Actions.
@@ -38,6 +38,9 @@ Built with [Tauri v2](https://v2.tauri.app/) (Rust + web UI). Windows NSIS insta
 | OpenCode | `~/.local/share/opencode/opencode.db` | session table already contains cost + tokens |
 | CommandCode | `~/.commandcode/projects/**/*.jsonl` (+ sibling `.meta.json` titles) | per-message `usage` with billed `costUsd`; `*.checkpoints.jsonl` skipped |
 | OSAgent | `~/.osagent/osagent.db` | `session_transcript` tokens joined to `sessions` model/title |
+| Google Antigravity | `~/.gemini/antigravity{,-cli,-ide}/{conversations,implicit}/*.db` + `conversation_summaries.db` | completed `gen_metadata` generation tokens decoded from protobuf; session index supplies titles/workspaces, with transcript/step metadata fallbacks |
+
+Only current Antigravity SQLite `.db` conversations are indexed; older `.pb` protobuf containers are not decoded yet.
 
 Pricing data (`src-tauri/pricing.json`) is a curated subset of LiteLLM's `model_prices_and_context_window.json`, refreshed with `python scripts/fetch_pricing.py`. Unknown models price at $0 and are flagged in the UI.
 

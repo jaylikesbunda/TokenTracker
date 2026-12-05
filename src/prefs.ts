@@ -6,6 +6,7 @@ export const AGENT_COLORS: Record<string, string> = {
   OpenCode: "#8f9bb8",
   CommandCode: "#7aa2c4",
   OSAgent: "#a98bc4",
+  Antigravity: "#6f9fbf",
 };
 
 export const AGENT_MONOGRAMS: Record<string, string> = {
@@ -14,6 +15,7 @@ export const AGENT_MONOGRAMS: Record<string, string> = {
   OpenCode: "OC",
   CommandCode: "CM",
   OSAgent: "OA",
+  Antigravity: "AG",
 };
 
 export const PALETTE = [

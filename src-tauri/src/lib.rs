@@ -279,6 +279,9 @@ fn scan_all(state: &AppState) -> RefreshResult {
     let osagent = sources::osagent::scan(&mut cache, &mut errors);
     records.extend(osagent.records);
 
+    let antigravity = sources::antigravity::scan(&mut cache, &mut errors);
+    records.extend(antigravity.records);
+
     drop(cache);
 
     // Persist what we scanned so pruned/rotated source files never shrink

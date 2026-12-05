@@ -169,6 +169,26 @@ pub fn lookup(model: &str) -> Option<Price> {
                 return Some(p.clone());
             }
         }
+        // Some newer Gemini models exist in LiteLLM only behind provider
+        // prefixes (`gemini/gemini-4-neon`, `vertex_ai/...`) while agents
+        // report the bare model id. Prefer first-party keys, then fall back to
+        // any exact provider suffix deterministically.
+        if cand.starts_with("gemini-") {
+            for prefix in ["gemini/", "vertex_ai/", "openrouter/google/", "github_copilot/"] {
+                if let Some(p) = table.get(&format!("{}{}", prefix, cand)) {
+                    return Some(p.clone());
+                }
+            }
+            let suffix = format!("/{}", cand);
+            let mut matches: Vec<&String> = table
+                .keys()
+                .filter(|key| key.ends_with(&suffix))
+                .collect();
+            matches.sort();
+            if let Some(key) = matches.first() {
+                return table.get(*key).cloned();
+            }
+        }
         let mut best: Option<(&str, usize)> = None;
         for key in table.keys() {
             if cand.starts_with(key.as_str()) && best.map(|(_, l)| key.len() > l).unwrap_or(true) {
@@ -236,6 +256,22 @@ mod tests {
         assert!(lookup("qwen3.6-plus-free").is_some());
         assert!(lookup("mimo-v2.5-free").is_some());
         assert!(lookup("nemotron-3-ultra-free").is_some());
+    }
+
+    #[test]
+    fn provider_prefixed_gemini_fallback() {
+        let key = "gemini/gemini-zz-antigravity-test";
+        table().write().unwrap().insert(
+            key.to_string(),
+            Price {
+                input_cost_per_token: 1e-6,
+                output_cost_per_token: 2e-6,
+                cache_creation_input_token_cost: None,
+                cache_read_input_token_cost: None,
+            },
+        );
+        assert!(lookup("gemini-zz-antigravity-test").is_some());
+        table().write().unwrap().remove(key);
     }
 
     #[test]

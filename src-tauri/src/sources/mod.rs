@@ -1,3 +1,4 @@
+pub mod antigravity;
 pub mod claude;
 pub mod codex;
 pub mod commandcode;
@@ -11,6 +12,7 @@ pub const AGENT_CODEX: &str = "Codex CLI";
 pub const AGENT_OPENCODE: &str = "OpenCode";
 pub const AGENT_COMMANDCODE: &str = "CommandCode";
 pub const AGENT_OSAGENT: &str = "OSAgent";
+pub const AGENT_ANTIGRAVITY: &str = "Antigravity";
 
 /// Resolve the user profile / home directory.
 pub fn home_dir() -> Option<std::path::PathBuf> {
@@ -33,6 +35,15 @@ pub fn data_dir_for(agent: &str) -> String {
             .unwrap_or_default(),
         AGENT_OSAGENT => home_dir()
             .map(|h| h.join(".osagent").to_string_lossy().to_string())
+            .unwrap_or_default(),
+        AGENT_ANTIGRAVITY => home_dir()
+            .map(|h| {
+                h.join(".gemini")
+                    .join("antigravity")
+                    .join("conversations")
+                    .to_string_lossy()
+                    .to_string()
+            })
             .unwrap_or_default(),
         _ => String::new(),
     }

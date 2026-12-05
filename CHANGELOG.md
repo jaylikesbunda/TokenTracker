@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- Google Antigravity session indexing from local SQLite conversation databases, including generation token usage, cache tokens, model attribution, titles and workspaces.
+
 ## [0.4.0] - 2026-09-29
 
 ### Added

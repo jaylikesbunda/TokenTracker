@@ -11,7 +11,7 @@ use rusqlite::Connection;
 
 use crate::model::UsageRecord;
 use crate::sources::{
-    AGENT_CLAUDE, AGENT_CODEX, AGENT_COMMANDCODE, AGENT_OPENCODE, AGENT_OSAGENT,
+    AGENT_ANTIGRAVITY, AGENT_CLAUDE, AGENT_CODEX, AGENT_COMMANDCODE, AGENT_OPENCODE, AGENT_OSAGENT,
 };
 
 pub fn db_path() -> Option<PathBuf> {
@@ -184,6 +184,7 @@ pub fn all() -> Result<Vec<UsageRecord>, String> {
             "OpenCode" => AGENT_OPENCODE,
             "CommandCode" => AGENT_COMMANDCODE,
             "OSAgent" => AGENT_OSAGENT,
+            "Antigravity" => AGENT_ANTIGRAVITY,
             // rows stored for removed sources (FreeBuff, ZCode, Devin, Cursor) stay in
             // the db but are no longer surfaced
             _ => continue,
